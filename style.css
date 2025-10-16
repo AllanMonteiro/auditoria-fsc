@@ -1,0 +1,229 @@
+/* GERAL */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background: #f3f5f7;
+  color: #333;
+}
+
+h1, h2 {
+  margin: 0;
+}
+
+.header {
+  background: linear-gradient(90deg, #2e7d32, #66bb6a);
+  color: white;
+  text-align: center;
+  padding: 40px 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.dashboard {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+/* SEÇÃO DO AUDITOR */
+.auditor-section {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+
+.auditor-section h2 {
+  color: #2e7d32;
+  margin-bottom: 15px;
+}
+
+.auditor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 15px;
+}
+
+.auditor-grid label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.auditor-grid input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* SEÇÃO DOS PRINCÍPIOS */
+.principios-section {
+  margin-bottom: 40px;
+}
+
+.principios-section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.principios-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+}
+
+.card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  padding: 20px;
+  text-decoration: none;
+  color: #2e7d32;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.card:hover {
+  background: #2e7d32;
+  color: white;
+  transform: translateY(-5px);
+}
+
+/* GRÁFICO */
+.chart-section {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 40px;
+}
+
+/* BOTÕES DE EXPORTAÇÃO */
+.export-buttons {
+  text-align: center;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 25px;
+  margin: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.primary { background: #1565c0; color: white; }
+.secondary { background: #f9a825; color: #333; }
+.success { background: #2e7d32; color: white; }
+
+.btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* RODAPÉ */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: #2e7d32;
+  color: white;
+  margin-top: 50px;
+}
+
+/* BOTÃO FLUTUANTE (para "Adicionar Linha") */
+.fab {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #2e7d32;
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 28px;
+  border: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.fab:hover {
+  background: #1b5e20;
+  transform: scale(1.1);
+}
+
+
+/* ---------- CORREÇÃO: BORDAS E LAYOUT DA TABELA --------- */
+
+/* garante que todas as tabelas usem colapso de bordas (linhas nítidas) */
+table {
+  width: 100%;
+  border-collapse: collapse;     /* elimina espaçamento entre células */
+  border-spacing: 0;
+  table-layout: fixed;           /* colunas com largura estável */
+  word-wrap: break-word;         /* quebra texto longo dentro das células */
+  background: #ffffff;
+}
+
+/* cabeçalho: cor e borda distinta */
+table thead th {
+  background: #00796b;           /* cor do cabeçalho */
+  color: #fff;
+  font-weight: 600;
+  padding: 10px;
+  border: 1px solid #cfcfcf;     /* borda do cabeçalho */
+  text-align: center;
+}
+
+/* células do corpo: borda definida e padding confortável */
+table tbody td {
+  border: 1px solid #e0e0e0;     /* bordas visíveis entre colunas/linhas */
+  padding: 10px;
+  vertical-align: middle;
+  text-align: left;
+  background: #fff;
+}
+
+/* linhas alternadas para leitura */
+table tbody tr:nth-child(even) {
+  background: #fbfdfb;           /* leve tom para alternância */
+}
+
+/* células editáveis (se estiver usando contenteditable) — realce leve */
+td[contenteditable="true"] {
+  background: #fff8e1;
+  outline: none;                 /* evita contorno nativo azul em alguns browsers */
+}
+
+/* inputs de arquivo e checkboxes se ajustam à célula */
+table tbody td input[type="file"] {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+table tbody td input[type="checkbox"] {
+  transform: scale(1.15);
+  margin: 4px;
+}
+
+/* scrollbar horizontal para tabelas muito largas (mobile) */
+.audit-table, .table-wrapper {
+  overflow-x: auto;
+}
+
+/* opcional: borda externa da tabela */
+table {
+  border: 1px solid #d6d6d6;
+  border-radius: 6px;
+  overflow: hidden; /* aplica radius em browsers que suportam */
+}
+
+/* responsividade: reduz padding em telas pequenas */
+@media (max-width: 720px) {
+  table thead th, table tbody td { padding: 8px; font-size: 13px; }
+}
