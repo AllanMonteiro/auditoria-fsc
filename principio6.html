@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Princípio 1 - Conformidade com Leis</title>
+
+  <!-- seu CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- SheetJS (Excel) e jsPDF (PDF) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1>🌳 Princípio 1 - Conformidade com Leis</h1>
+    <p>A organização deve cumprir toda a legislação aplicável relacionada ao manejo florestal.</p>
+  </header>
+
+  <section class="auditor-info">
+    <h2>Informações do Auditor</h2>
+    <div class="auditor-fields">
+      <label>Auditor: <input id="auditorName" type="text" placeholder="Nome do auditor"></label>
+      <label>Área: <input id="auditArea" type="text" placeholder="Área auditada"></label>
+      <label>Data: <input id="auditDate" type="date"></label>
+    </div>
+
+    <div class="buttons">
+      <button id="btnAdd" type="button">➕ Adicionar Linha</button>
+      <button id="btnRemove" type="button">➖ Remover Selecionadas</button>
+      <button id="btnSave" type="button">💾 Salvar</button>
+      <button id="btnExcel" type="button">📊 Exportar Excel</button>
+      <button id="btnPDF" type="button">📄 Exportar PDF</button>
+      <button id="btnBack" type="button" onclick="window.location.href='index.html'">🏠 Voltar</button>
+    </div>
+  </section>
+
+  <section class="audit-table">
+    <table id="auditTable">
+      <thead>
+        <tr>
+          <th>Critério FSC</th>
+          <th>Texto Oficial</th>
+          <th>Interpretação Técnica</th>
+          <th>Base Legal / Normativa</th>
+          <th>Evidência Documental</th>
+          <th>Responsável</th>
+          <th>Comentário</th>
+          <th>Conforme</th>
+          <th>Não Conforme</th>
+          <th>Não se Aplica</th>
+          <th>Ponto de Atenção</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- linhas serão carregadas pelo JS -->
+      </tbody>
+    </table>
+  </section>
+
+  <!-- botão flutuante (opcional) - também adiciona linha -->
+  <button class="fab" id="fabAdd" title="Adicionar linha">＋</button>
+
+  <footer class="footer">© 2025 - Sistema de Auditoria Interna FSC</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

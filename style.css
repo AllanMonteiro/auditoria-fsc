@@ -1,229 +1,234 @@
-/* GERAL */
+/* ---------------------------
+   Estilos Gerais
+--------------------------- */
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, sans-serif;
+}
+
 body {
-  font-family: "Poppins", sans-serif;
   margin: 0;
-  background: #f3f5f7;
+  background: #f5f7f5;
   color: #333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-h1, h2 {
-  margin: 0;
-}
-
-.header {
-  background: linear-gradient(90deg, #2e7d32, #66bb6a);
+header.header {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
   color: white;
   text-align: center;
-  padding: 40px 10px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  padding: 20px 10px;
 }
 
-.dashboard {
-  max-width: 1000px;
-  margin: 40px auto;
+header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+header p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* ---------------------------
+   Seções Gerais
+--------------------------- */
+main.dashboard,
+section {
   padding: 20px;
+  margin: auto;
+  width: 90%;
+  max-width: 1200px;
 }
 
-/* SEÇÃO DO AUDITOR */
+h2 {
+  color: #27ae60;
+  border-left: 5px solid #2ecc71;
+  padding-left: 10px;
+  margin-bottom: 10px;
+}
+
+/* ---------------------------
+   Auditor Info e Botões
+--------------------------- */
+.auditor-info,
 .auditor-section {
   background: white;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-  margin-bottom: 30px;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
-.auditor-section h2 {
-  color: #2e7d32;
-  margin-bottom: 15px;
-}
-
+.auditor-fields,
 .auditor-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   gap: 15px;
 }
 
-.auditor-grid label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 5px;
+.auditor-fields label,
+.auditor-grid div {
+  flex: 1 1 250px;
+  display: flex;
+  flex-direction: column;
 }
 
+.auditor-fields input,
 .auditor-grid input {
-  width: 100%;
-  padding: 10px;
-  border-radius: 8px;
+  padding: 6px 8px;
   border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 0.95rem;
 }
 
-/* SEÇÃO DOS PRINCÍPIOS */
-.principios-section {
-  margin-bottom: 40px;
+.buttons {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.principios-section h2 {
+button {
+  background: #2ecc71;
+  border: none;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #27ae60;
+}
+
+button#btnRemove {
+  background: #e74c3c;
+}
+button#btnRemove:hover {
+  background: #c0392b;
+}
+
+button#btnBack {
+  background: #3498db;
+}
+button#btnBack:hover {
+  background: #2980b9;
+}
+
+.export-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px auto;
+}
+
+.btn.primary { background: #3498db; }
+.btn.secondary { background: #f1c40f; color: #333; }
+.btn.success { background: #2ecc71; }
+
+/* ---------------------------
+   Tabelas
+--------------------------- */
+.audit-table {
+  overflow-x: auto;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#auditTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#auditTable th {
+  background: #27ae60;
+  color: white;
+  padding: 10px;
   text-align: center;
-  margin-bottom: 20px;
 }
 
+#auditTable td {
+  border-bottom: 1px solid #ddd;
+  padding: 5px;
+  text-align: center;
+}
+
+#auditTable input[type="text"] {
+  width: 100%;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+#auditTable input[type="checkbox"] {
+  transform: scale(1.2);
+}
+
+/* ---------------------------
+   Cards de Princípios
+--------------------------- */
 .principios-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin-top: 15px;
 }
 
 .card {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   background: white;
   border-radius: 10px;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
   padding: 20px;
+  text-align: center;
   text-decoration: none;
-  color: #2e7d32;
-  font-weight: bold;
+  color: #2c3e50;
+  font-weight: 600;
+  border: 2px solid transparent;
   transition: 0.3s;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 .card:hover {
-  background: #2e7d32;
-  color: white;
-  transform: translateY(-5px);
+  border-color: #2ecc71;
+  transform: translateY(-3px);
 }
 
-/* GRÁFICO */
+/* ---------------------------
+   Gráfico
+--------------------------- */
 .chart-section {
   background: white;
+  border-radius: 10px;
   padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-  margin-bottom: 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* BOTÕES DE EXPORTAÇÃO */
-.export-buttons {
-  text-align: center;
-}
-
-.btn {
-  border: none;
-  border-radius: 8px;
-  padding: 12px 25px;
-  margin: 8px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: all 0.3s;
-}
-
-.primary { background: #1565c0; color: white; }
-.secondary { background: #f9a825; color: #333; }
-.success { background: #2e7d32; color: white; }
-
-.btn:hover {
-  opacity: 0.9;
-  transform: translateY(-2px);
-}
-
-/* RODAPÉ */
+/* ---------------------------
+   Rodapé
+--------------------------- */
 .footer {
   text-align: center;
-  padding: 20px;
-  background: #2e7d32;
+  padding: 15px;
+  margin-top: auto;
+  background: #27ae60;
   color: white;
-  margin-top: 50px;
+  font-size: 0.9rem;
 }
 
-/* BOTÃO FLUTUANTE (para "Adicionar Linha") */
-.fab {
-  position: fixed;
-  bottom: 25px;
-  right: 25px;
-  background: #2e7d32;
-  color: white;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  font-size: 28px;
-  border: none;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-  cursor: pointer;
-  transition: 0.3s;
-}
+/* ---------------------------
+   Responsividade
+--------------------------- */
+@media (max-width: 768px) {
+  .auditor-fields, .auditor-grid {
+    flex-direction: column;
+  }
 
-.fab:hover {
-  background: #1b5e20;
-  transform: scale(1.1);
-}
-
-
-/* ---------- CORREÇÃO: BORDAS E LAYOUT DA TABELA --------- */
-
-/* garante que todas as tabelas usem colapso de bordas (linhas nítidas) */
-table {
-  width: 100%;
-  border-collapse: collapse;     /* elimina espaçamento entre células */
-  border-spacing: 0;
-  table-layout: fixed;           /* colunas com largura estável */
-  word-wrap: break-word;         /* quebra texto longo dentro das células */
-  background: #ffffff;
-}
-
-/* cabeçalho: cor e borda distinta */
-table thead th {
-  background: #00796b;           /* cor do cabeçalho */
-  color: #fff;
-  font-weight: 600;
-  padding: 10px;
-  border: 1px solid #cfcfcf;     /* borda do cabeçalho */
-  text-align: center;
-}
-
-/* células do corpo: borda definida e padding confortável */
-table tbody td {
-  border: 1px solid #e0e0e0;     /* bordas visíveis entre colunas/linhas */
-  padding: 10px;
-  vertical-align: middle;
-  text-align: left;
-  background: #fff;
-}
-
-/* linhas alternadas para leitura */
-table tbody tr:nth-child(even) {
-  background: #fbfdfb;           /* leve tom para alternância */
-}
-
-/* células editáveis (se estiver usando contenteditable) — realce leve */
-td[contenteditable="true"] {
-  background: #fff8e1;
-  outline: none;                 /* evita contorno nativo azul em alguns browsers */
-}
-
-/* inputs de arquivo e checkboxes se ajustam à célula */
-table tbody td input[type="file"] {
-  width: 100%;
-  box-sizing: border-box;
-}
-
-table tbody td input[type="checkbox"] {
-  transform: scale(1.15);
-  margin: 4px;
-}
-
-/* scrollbar horizontal para tabelas muito largas (mobile) */
-.audit-table, .table-wrapper {
-  overflow-x: auto;
-}
-
-/* opcional: borda externa da tabela */
-table {
-  border: 1px solid #d6d6d6;
-  border-radius: 6px;
-  overflow: hidden; /* aplica radius em browsers que suportam */
-}
-
-/* responsividade: reduz padding em telas pequenas */
-@media (max-width: 720px) {
-  table thead th, table tbody td { padding: 8px; font-size: 13px; }
+  button {
+    flex: 1 1 100%;
+  }
 }

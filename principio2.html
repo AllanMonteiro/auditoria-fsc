@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Princípio 1 - Conformidade com Leis</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1>🌳 Princípio 1 - Conformidade com Leis</h1>
+    <p>A organização deve cumprir toda a legislação aplicável relacionada ao manejo florestal.</p>
+  </header>
+
+  <section class="auditor-info">
+    <h2>Informações do Auditor</h2>
+    <div class="auditor-fields">
+      <label>Auditor: <input id="auditorName" type="text" placeholder="Nome do auditor"></label>
+      <label>Área: <input id="auditArea" type="text" placeholder="Área auditada"></label>
+      <label>Data: <input id="auditDate" type="date"></label>
+    </div>
+
+    <div class="buttons">
+      <button id="btnAdd" type="button">➕ Adicionar Linha</button>
+      <button id="btnRemove" type="button">➖ Remover Última</button>
+      <button id="btnSave" type="button">💾 Salvar</button>
+      <button id="btnExcel" type="button">📊 Exportar Excel</button>
+      <button id="btnPDF" type="button">📄 Exportar PDF</button>
+      <button id="btnBack" type="button" onclick="window.location.href='index.html'">🏠 Voltar</button>
+    </div>
+  </section>
+
+  <section class="audit-table">
+    <table id="auditTable">
+      <thead>
+        <tr>
+          <th>Critério FSC</th>
+          <th>Texto Oficial</th>
+          <th>Interpretação Técnica</th>
+          <th>Base Legal</th>
+          <th>Evidência Documental</th>
+          <th>Responsável</th>
+          <th>Comentário</th>
+          <th>Conforme</th>
+          <th>Não Conforme</th>
+          <th>Não se Aplica</th>
+          <th>Ponto de Atenção</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <script>
+    const tabela = document.querySelector("#auditTable tbody");
+    const btnAdd = document.getElementById("btnAdd");
+    const btnRemove = document.getElementById("btnRemove");
+    const btnSave = document.getElementById("btnSave");
+
+    // Adiciona nova linha
+    btnAdd.addEventListener("click", () => {
+      const row = tabela.insertRow();
+      for (let i = 0; i < 11; i++) {
+        const cell = row.insertCell(i);
+        if (i >= 7 && i <= 10) {
+          const input = document.createElement("input");
+          input.type = "checkbox";
+          input.className = ["conforme", "naoConforme", "naoSeAplica", "pontoAtencao"][i - 7];
+          input.addEventListener("change", atualizarResumo);
+          cell.appendChild(input);
+        } else {
+          const input = document.createElement("input");
+          input.type = "text";
+          input.className = "editable";
+          cell.appendChild(input);
+        }
+      }
+    });
+
+    // Remove última linha
+    btnRemove.addEventListener("click", () => {
+      if (tabela.rows.length > 0) tabela.deleteRow(tabela.rows.length - 1);
+      atualizarResumo();
+    });
+
+    // Salvar no localStorage
+    btnSave.addEventListener("click", () => {
+      const dados = [];
+      for (const row of tabela.rows) {
+        const linha = [];
+        for (const cell of row.cells) {
+          if (cell.querySelector("input[type=text]")) {
+            linha.push(cell.querySelector("input").value);
+          } else if (cell.querySelector("input[type=checkbox]")) {
+            linha.push(cell.querySelector("input").checked);
+          }
+        }
+        dados.push(linha);
+      }
+      localStorage.setItem("principio1", JSON.stringify(dados));
+      atualizarResumo();
+      alert("✅ Dados salvos!");
+    });
+
+    // Carregar dados salvos
+    function carregarTabela() {
+      const dados = JSON.parse(localStorage.getItem("principio1") || "[]");
+      dados.forEach(linha => {
+        const row = tabela.insertRow();
+        linha.forEach((valor, i) => {
+          const cell = row.insertCell(i);
+          if (i >= 7 && i <= 10) {
+            const input = document.createElement("input");
+            input.type = "checkbox";
+            input.checked = valor;
+            input.addEventListener("change", atualizarResumo);
+            cell.appendChild(input);
+          } else {
+            const input = document.createElement("input");
+            input.type = "text";
+            input.value = valor;
+            cell.appendChild(input);
+          }
+        });
+      });
+    }
+
+    // Atualiza o resumo geral (gráfico do index)
+    function atualizarResumo() {
+      const conforme = tabela.querySelectorAll('input.conforme:checked').length;
+      const naoConforme = tabela.querySelectorAll('input.naoConforme:checked').length;
+      const naoSeAplica = tabela.querySelectorAll('input.naoSeAplica:checked').length;
+
+      localStorage.setItem("resumo_principio1", JSON.stringify({ conforme, naoConforme, naoSeAplica }));
+    }
+
+    carregarTabela();
+  </script>
+</body>
+</html>

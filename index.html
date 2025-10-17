@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Painel FSC 2025</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
@@ -17,18 +17,9 @@
     <section class="auditor-section">
       <h2>Informações da Auditoria</h2>
       <div class="auditor-grid">
-        <div>
-          <label>Auditor</label>
-          <input type="text" placeholder="Nome do auditor">
-        </div>
-        <div>
-          <label>Área auditada</label>
-          <input type="text" placeholder="Ex: Fazenda Rio Verde">
-        </div>
-        <div>
-          <label>Data</label>
-          <input type="date">
-        </div>
+        <div><label>Auditor</label><input type="text" id="auditor" placeholder="Nome do auditor"></div>
+        <div><label>Área auditada</label><input type="text" id="area" placeholder="Ex: Fazenda Rio Verde"></div>
+        <div><label>Data</label><input type="date" id="data"></div>
       </div>
     </section>
 
@@ -36,15 +27,15 @@
       <h2>📋 Acesse os Princípios FSC</h2>
       <div class="principios-container">
         <a href="principio1.html" class="card">🌳 Princípio 1</a>
-        <a href="#" class="card">🌱 Princípio 2</a>
-        <a href="#" class="card">🌾 Princípio 3</a>
-        <a href="#" class="card">🌲 Princípio 4</a>
-        <a href="#" class="card">🌴 Princípio 5</a>
-        <a href="#" class="card">🌻 Princípio 6</a>
-        <a href="#" class="card">🌼 Princípio 7</a>
-        <a href="#" class="card">🍃 Princípio 8</a>
-        <a href="#" class="card">🍂 Princípio 9</a>
-        <a href="#" class="card">🌺 Princípio 10</a>
+        <a href="principio2.html" class="card">🌳 Princípio 2</a>
+        <a href="principio3.html" class="card">🌳 Princípio 3</a>
+        <a href="principio4.html" class="card">🌳 Princípio 4</a>
+        <a href="principio5.html" class="card">🌳 Princípio 5</a>
+        <a href="principio6.html" class="card">🌳 Princípio 6</a>
+        <a href="principio7.html" class="card">🌳 Princípio 7</a>
+        <a href="principio8.html" class="card">🌳 Princípio 8</a>
+        <a href="principio9.html" class="card">🌳 Princípio 9</a>
+        <a href="principio10.html" class="card">🌳 Princípio 10</a>
       </div>
     </section>
 
@@ -60,10 +51,39 @@
     </div>
   </main>
 
-  <footer class="footer">
-    © 2025 | Sistema de Auditoria FSC - Gestão Sustentável 🌎
-  </footer>
+  <footer class="footer">© 2025 | Sistema de Auditoria FSC - Gestão Sustentável 🌎</footer>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-  <script src="script.js"></script>
+  <script src="script.js">
+    document.addEventListener("DOMContentLoaded", () => {
+    const ctx = document.getElementById("graficoConformidade");
+
+    let totalConforme = 0;
+    let totalNaoConforme = 0;
+    let totalNaoSeAplica = 0;
+
+    for (let i = 1; i <= 10; i++) {
+        const resumo = JSON.parse(localStorage.getItem(`resumo_principio${i}`) || "{}");
+        totalConforme += resumo.conforme || 0;
+        totalNaoConforme += resumo.naoConforme || 0;
+        totalNaoSeAplica += resumo.naoSeAplica || 0;
+    }
+
+    new Chart(ctx, {
+        type: "doughnut",
+        data: {
+        labels: ["Conforme", "Não Conforme", "Não se Aplica"],
+        datasets: [{
+            data: [totalConforme, totalNaoConforme, totalNaoSeAplica],
+            backgroundColor: ["#2ecc71", "#e74c3c", "#f1c40f"]
+        }]
+        },
+        options: { responsive: true }
+    });
+    });
+
+  </script>
 </body>
 </html>
